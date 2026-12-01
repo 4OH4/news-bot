@@ -61,7 +61,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # third-party build code, so it gets nothing but what it copies: no credential and
 # nothing outside client/. --ignore-scripts stops packages running install hooks.
 # The Makefile reads this FROM line as CLIENT_NODE_IMAGE; a test checks it.
-FROM node:24.22.2-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9 AS client-builder
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS client-builder
 WORKDIR /client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci --ignore-scripts
